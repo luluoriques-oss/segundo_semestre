@@ -1,0 +1,45 @@
+1. Pergunta: O código armazena o grafo explicitamente em uma lista de adjacência alocada com malloc?
+Resposta: Falso. Ele utiliza a própria grade do labirinto como um grafo implícito, calculando os vizinhos na hora
+ para economizar memória.
+
+2. Pergunta: Quais são as dimensões exatas do labirinto definidas por #define no código?
+Resposta: 25 linhas e 71 colunas.
+
+3. Pergunta: O custo para entrar em uma casa de lama (~) é menor que o de uma casa comum?
+Resposta: Falso. Entrar na lama custa 3, enquanto a casa comum custa 1.
+
+4. Pergunta: O programa lê o labirinto a partir de um arquivo externo via teclado ou disco?
+Resposta: Falso. O labirinto é fixo e escrito diretamente no código-fonte como um vetor de strings (lab).
+
+5. Pergunta: Como o algoritmo de Dijkstra realiza o desempate quando duas casas empatam na menor distância?
+Resposta: Ele escolhe a casa de menor número (linha * COLUNAS + coluna) utilizando uma comparação estrita (<).
+
+6. Pergunta: A busca em largura da Etapa 1 leva em conta os custos diferenciados da lama?
+Resposta: Falso. Na Etapa 1 todos os passos custam o mesmo e a lama é tratada como uma casa comum.
+
+7. Pergunta: O que a função validar confere antes de permitir que as buscas sejam executadas?
+Resposta: Ela confere se as linhas têm o tamanho correto de colunas, se há caracteres inválidos e se existe exatamente uma entrada 'E' e uma saída 'S'.
+
+8. Pergunta: O valor da constante INF utilizada no código para representar distâncias inacessíveis é 99999?
+Resposta: Verdadeiro.  
+
+ 9. Pergunta:
+  Diferencie a busca por largura e a por profundidade.
+
+Resposta:
+Busca em Largura (BFS): Explora o grafo em camadas graduais a partir da origem. Utiliza uma fila (FIFO) e marca os 
+vértices no momento da descoberta. Em grafos sem peso, garante encontrar o caminho com o menor número de passos.   
+Busca em Profundidade (DFS): Vai o mais fundo possível por um único caminho antes de voltar (backtracking). 
+Utiliza uma pilha ou recursão (LIFO). É ótima para verificar alcance e detectar ciclos, mas não garante o menor caminho.
+
+
+   10.Pergunta:
+     Explique a lógica do algoritmo de Dijkstra.
+
+     Resposta: 
+     O algoritmo de Dijkstra encontra o caminho de menor custo de um vértice de origem até os demais em grafos 
+     ponderados com pesos não negativos. Ele utiliza os vetores dist (menor custo acumulado conhecido), 
+     visitado (vértices com distâncias definitivas) e pai (para reconstruir a rota). A lógica baseia-se em duas etapas 
+     repetitivas: Escolha do menor: Seleciona o vértice não visitado com o menor valor em dist e marca-o como visitado.
+    Relaxamento: Testa se passar por esse vértice melhora o custo de alcançar seus vizinhos; se sim, atualiza dist e o 
+    pai correspondente
