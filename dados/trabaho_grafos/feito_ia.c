@@ -1,83 +1,4 @@
-/*
-==============================================================================
- TRABALHO APLICADO EM GRAFOS - O LABIRINTO COM LAMA
- Disciplina: Estrutura de Dados
- Integrante(s): (preencher com o nome)
-==============================================================================
 
- O QUE O PROGRAMA FAZ
-   Etapa 1: caminho com MENOS PASSOS da entrada (E) ate a saida (S), pela
-            BUSCA EM LARGURA.
-   Etapa 2: caminho de MENOR CUSTO, pelo algoritmo de DIJKSTRA. Entrar numa
-            casa de lama (~) custa 3; entrar nas demais casas livres custa 1.
-   No fim, compara os dois caminhos: passos, custo e se sao o mesmo caminho.
-
- DECISOES E JUSTIFICATIVAS
-
- a) Dimensoes e labirinto
-    LINHAS = 25 e COLUNAS = 71. O labirinto e o vetor de strings
-    lab[LINHAS][COLUNAS + 1], escrito neste arquivo logo abaixo dos #define.
-    Sao os unicos pontos que mudam quando o labirinto muda. O "+ 1" e a
-    posicao do '\0', que marca o fim de cada string.
-
- b) Validacao do labirinto (funcao validar)
-    Antes de qualquer busca o programa confere: (1) cada linha tem exatamente
-    COLUNAS caracteres: o '\0' precisa estar na posicao COLUNAS e nao pode
-    aparecer antes dela; (2) so existem os caracteres ' ', '~', '#', 'E' e
-    'S'; (3) existe exatamente uma entrada E e exatamente uma saida S.
-    Se algo falhar, o programa informa o problema e NAO executa as buscas.
-    A borda de paredes nao e exigida pela validacao; mesmo assim, os limites
-    da matriz sao sempre testados antes de olhar uma casa vizinha.
-
- c) Ordem dos vizinhos e desempate
-    Os vizinhos sao examinados sempre nesta ordem: cima, direita, baixo,
-    esquerda (vetores dl e dc). No Dijkstra, quando duas casas empatam na
-    menor distancia, vence a de MENOR NUMERO (numero = linha * COLUNAS +
-    coluna): a varredura em menor() comeca no indice 0 e so troca a casa
-    escolhida quando encontra uma distancia ESTRITAMENTE menor.
-
- d) Modelagem e representacao do grafo
-    Vertice = toda casa que nao e parede (casa livre, lama, E e S).
-    Aresta  = passagem entre duas casas vizinhas (cima, baixo, esquerda,
-    direita). Parede nao gera vertice nem aresta.
-    Etapa 1: grafo nao direcionado e sem peso (todo passo custa 1).
-    Etapa 2: grafo DIRECIONADO e ponderado. Cada passagem vira DOIS arcos,
-    um em cada sentido, e o peso do arco u -> v e o custo de ENTRAR em v
-    (1 ou 3). O custo depende do sentido (casa comum -> lama custa 3, lama
-    -> casa comum custa 1), entao uma matriz de pesos simetrica estaria errada.
-    Representacao: a propria GRADE e usada como grafo IMPLICITO. Nada e
-    montado antes: os vizinhos de uma casa sao calculados na hora, a partir
-    dos deslocamentos, e o peso do arco sai do caractere da casa de destino.
-    Por que nao matriz nem lista de adjacencia: sao 25 x 71 = 1775 casas.
-    Uma matriz de pesos teria 1775 x 1775 = 3.150.625 posicoes (como variavel
-    local estouraria a pilha), quase todas vazias, porque cada casa tem no
-    maximo 4 vizinhos (grafo esparso). Uma lista exigiria malloc e mais codigo
-    para guardar o que a grade ja informa. A operacao que as buscas mais
-    fazem e "percorrer os vizinhos de uma casa", que na grade custa 4 somas
-    e 2 testes, sem memoria extra.
-    Cada casa recebe o numero linha * COLUNAS + coluna, usado como indice dos
-    vetores pai, dist e visitado (1775 posicoes cada; as posicoes das paredes
-    existem, mas nunca sao usadas).
-
- e) Formato da saida
-    O caminho e escrito como sequencia de casas (linha,coluna), da entrada ate
-    a saida, com linha e coluna contadas a partir de 0 na matriz inteira,
-    incluindo a borda. Depois vem o numero de PASSOS (casas do caminho - 1) e
-    o CUSTO (soma do custo de entrada de cada casa, sem contar a casa E).
-    Sem caminho, o programa escreve uma mensagem dizendo isso.
-
- f) Por que cada algoritmo
-    Busca em largura: num grafo sem peso ela descobre cada casa pela menor
-    quantidade de passos possivel (visita por camadas), entao a distancia da
-    saida e o minimo. A casa e marcada ao ser DESCOBERTA (entrada na fila),
-    assim cada casa entra na fila uma unica vez.
-    Dijkstra: com custos diferentes o caminho com menos passos pode nao ser o
-    mais barato. A cada rodada ele escolhe a casa nao definitiva de menor
-    distancia (que passa a ser definitiva) e relaxa as vizinhas. Isso garante
-    o menor custo porque nenhum custo e negativo. Casa que nao e alcancavel
-    termina com distancia INF.
-==============================================================================
-*/
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -89,7 +10,7 @@
 #define CUSTO_COMUM 1
 #define CUSTO_LAMA 3
 
-/* LABIRINTO: para trocar de labirinto, so este vetor muda */
+
 char lab[LINHAS][COLUNAS + 1] = {
     "#######################################################################",
     "#E  #                 #         #       #             ~       #       #",
@@ -118,11 +39,11 @@ char lab[LINHAS][COLUNAS + 1] = {
     "#######################################################################"
 };
 
-/* deslocamentos: cima, direita, baixo, esquerda */
+
 int dl[4] = {-1, 0, 1, 0};
 int dc[4] = {0, 1, 0, -1};
 
-/* prototipos */
+/* variaveis globais */
 int tamanho(int linha);
 int validar(void);
 int achar(char alvo);
